@@ -7,7 +7,7 @@ class AiEpubTranslator < Formula
   desc "Translate EPUB ebooks with a local LLM, offline"
   homepage "https://github.com/g-battaglia/ai-epub-translator"
   url "https://files.pythonhosted.org/packages/source/a/ai-epub-translator/ai_epub_translator-1.0.0.tar.gz"
-  sha256 "1168e1cd0e0624ea3c8e4d7b5dd7331de3199303b0d6a3d2588fba6a5b5ca343"
+  sha256 "011172642c410a34cbb45d7e5027dcc08fd8fe638274ca0d53dd97181149176f"
   license "MIT"
   head "https://github.com/g-battaglia/ai-epub-translator.git", branch: "main"
 
