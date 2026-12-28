@@ -2,14 +2,13 @@ class TmuxAgentPanel < Formula
   desc "Monitor AI coding agents and switch between tmux sessions"
   homepage "https://github.com/g-battaglia/tmux-agent-panel"
   license "MIT"
-  revision 1
 
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/g-battaglia/tmux-agent-panel/releases/download/v0.14.1/tmux-agent-panel-0.14.1-aarch64-apple-darwin.tar.gz"
-    sha256 "8d142e81ee0a283aa83d7f3cbdef31068e51d0d28cc58298b488cae0558cc619"
+    url "https://github.com/g-battaglia/tmux-agent-panel/releases/download/v0.14.2/tmux-agent-panel-0.14.2-aarch64-apple-darwin.tar.gz"
+    sha256 "7de2f201a3d23de243604b221eb23ac4da8d2a908d4069b59b8c3390db853195"
   else
-    url "https://github.com/g-battaglia/tmux-agent-panel/archive/refs/tags/v0.14.1.tar.gz"
-    sha256 "8b77c42808227c048574c80742888c8e72756c86c6ea268a0bd179d9a5ef8498"
+    url "https://github.com/g-battaglia/tmux-agent-panel/archive/refs/tags/v0.14.2.tar.gz"
+    sha256 "1a5a49194a724fe9b217c9a27123b524ce1401c1f2ff9b64ec235c2f8aac4cb6"
     depends_on "rust" => :build
   end
 
