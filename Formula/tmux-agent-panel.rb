@@ -2,6 +2,7 @@ class TmuxAgentPanel < Formula
   desc "Monitor AI coding agents and switch between tmux sessions"
   homepage "https://github.com/g-battaglia/tmux-agent-panel"
   license "MIT"
+  revision 1
 
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/g-battaglia/tmux-agent-panel/releases/download/v0.14.1/tmux-agent-panel-0.14.1-aarch64-apple-darwin.tar.gz"
@@ -23,8 +24,10 @@ class TmuxAgentPanel < Formula
       (libexec/"bin").install "bin/tmux-agent-sidebar"
     end
     libexec.install "agent-sidebar.conf", "tmux-agent-sidebar.tmux", "hook.sh", "opencode.js", "SKILL.md"
-    bin.install_symlink libexec/"bin/tmux-agent-sidebar"
-    bin.install_symlink libexec/"bin/tmux-agent-sidebar" => "tmux-agent-panel"
+    # macOS can report the invoking symlink as the executable. Launch via opt
+    # so both CLI names find hook.sh and emit paths that survive upgrades.
+    bin.write_exec_script opt_libexec/"bin/tmux-agent-sidebar"
+    bin.install_symlink bin/"tmux-agent-sidebar" => "tmux-agent-panel"
   end
 
   def caveats
@@ -42,7 +45,7 @@ class TmuxAgentPanel < Formula
     assert_path_exists libexec/"agent-sidebar.conf"
     assert_predicate libexec/"tmux-agent-sidebar.tmux", :executable?
     %w[claude codex].each do |agent|
-      assert_match "#{opt_libexec}/hook.sh", shell_output("#{bin}/tmux-agent-sidebar setup #{agent}")
+      assert_match "#{opt_libexec}/hook.sh", shell_output("#{bin}/tmux-agent-panel setup #{agent}")
     end
   end
 end
